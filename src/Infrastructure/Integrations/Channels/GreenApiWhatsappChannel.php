@@ -14,7 +14,7 @@ use Lebytek\Framework\Domain\Integrations\MessageResult;
 | GreenApiWhatsappChannel — envío de texto por Green API.
 |--------------------------------------------------------------------------
 | Green API encapsulado aquí: la normalización teléfono → chatId vive
-| dentro del canal; el caller solo pasa un teléfono.
+| dentro del canal; el caller puede pasar un teléfono o un chatId completo.
 |   POST {base_url}/waInstance{instance}/sendMessage/{token}
 |   body: { "chatId": "<digitos>@c.us", "message": "<texto>" }
 */
@@ -66,9 +66,14 @@ final class GreenApiWhatsappChannel implements MessageChannelInterface
         return MessageResult::sent($idMessage, $response);
     }
 
-    /** Convierte un teléfono libre a "<solo-digitos>@c.us"; null si no hay dígitos. */
+    /** Teléfono libre → "<solo-digitos>@c.us"; chatId @c.us/@g.us → tal cual; null si no hay dígitos. */
     private function toChatId(string $recipient): ?string
     {
+        $recipient = trim($recipient);
+        if (str_ends_with($recipient, '@g.us') || str_ends_with($recipient, '@c.us')) {
+            return $recipient;
+        }
+
         $digits = preg_replace('/\D+/', '', $recipient) ?? '';
         if ($digits === '') {
             return null;
