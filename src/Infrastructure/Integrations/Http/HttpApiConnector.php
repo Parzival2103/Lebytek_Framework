@@ -40,7 +40,6 @@ final class HttpApiConnector implements ApiConnectorInterface
         $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
         $errno = curl_errno($ch);
         $error = curl_error($ch);
-        curl_close($ch);
 
         if ($body === false || $errno !== 0) {
             return ['status' => 0, 'body' => $error !== '' ? $error : 'transport_error', 'json' => []];
