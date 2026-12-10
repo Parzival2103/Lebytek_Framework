@@ -64,3 +64,21 @@ test('2xx sin idMessage → failed', function (): void {
     $res = $c->send(new MessageRequest('whatsapp', '5215512345678', 'hola'));
     assert_true($res->ok === false, 'no ok sin idMessage');
 });
+
+test('chatId de grupo @g.us se envía tal cual', function (): void {
+    $conn = new FakeConnector(['status' => 200, 'body' => '{"idMessage":"GRP1"}', 'json' => ['idMessage' => 'GRP1']]);
+    $c = new GreenApiWhatsappChannel($conn, greenConfig());
+    $groupChatId = '120363012345678901@g.us';
+    $res = $c->send(new MessageRequest('whatsapp', $groupChatId, 'digest'));
+    assert_true($res->ok, 'ok');
+    assert_same($groupChatId, $conn->payload['chatId'], 'chatId de grupo sin alterar');
+});
+
+test('chatId @c.us completo se envía tal cual', function (): void {
+    $conn = new FakeConnector(['status' => 200, 'body' => '{"idMessage":"CUS1"}', 'json' => ['idMessage' => 'CUS1']]);
+    $c = new GreenApiWhatsappChannel($conn, greenConfig());
+    $chatId = '5215512345678@c.us';
+    $res = $c->send(new MessageRequest('whatsapp', $chatId, 'hola'));
+    assert_true($res->ok, 'ok');
+    assert_same($chatId, $conn->payload['chatId'], 'chatId @c.us sin alterar');
+});
