@@ -75,9 +75,6 @@ final class ImageProcessor
             'image/png'  => imagepng($dest, $rutaAbsoluta, (int) min(9, max(0, round((100 - $opts->calidad) / 11)))),
             'image/webp' => imagewebp($dest, $rutaAbsoluta, $opts->calidad),
         };
-
-        imagedestroy($source);
-        imagedestroy($dest);
     }
 
     private function detectarMime(string $rutaAbsoluta): ?string
@@ -91,9 +88,7 @@ final class ImageProcessor
         if ($finfo === false) {
             return null;
         }
-        $mime = finfo_file($finfo, $rutaAbsoluta) ?: null;
-        finfo_close($finfo);
 
-        return $mime;
+        return finfo_file($finfo, $rutaAbsoluta) ?: null;
     }
 }

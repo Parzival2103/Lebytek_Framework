@@ -3,12 +3,12 @@
     "description": "Lebytek Framework — reusable PHP platform (Kernel, RBAC, CRUD Engine, Payments OFF by default)",
     "type": "library",
     "license": "proprietary",
-    "version": "1.2.12",
+    "version": "1.2.14",
     "require": {
         "php": ">=8.2",
         "dompdf/dompdf": "^3.1",
         "facturapi/facturapi-php": "^4",
-        "phpmailer/phpmailer": "^7.1",
+        "phpmailer/phpmailer": "^7.4",
         "stripe/stripe-php": "^16.0"
     },
     "autoload": {

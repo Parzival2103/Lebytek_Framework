@@ -43,7 +43,6 @@ final class FileUploadService
             $finfo = finfo_open(FILEINFO_MIME_TYPE);
             if ($finfo !== false) {
                 $detectedMime = finfo_file($finfo, $tmpName) ?: null;
-                finfo_close($finfo);
             }
         }
 

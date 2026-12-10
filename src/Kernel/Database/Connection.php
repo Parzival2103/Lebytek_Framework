@@ -55,11 +55,14 @@ final class Connection
             PDO::ATTR_PERSISTENT         => false,
         ];
 
-        if (defined('PDO::MYSQL_ATTR_USE_BUFFERED_QUERY')) {
+        // PHP 8.5 depreca las constantes PDO::MYSQL_ATTR_* en favor de Pdo\Mysql::ATTR_*
+        // (disponibles desde 8.4); el elseif cubre 8.2 y 8.3.
+        if (defined('Pdo\Mysql::ATTR_USE_BUFFERED_QUERY')) {
+            $options[\Pdo\Mysql::ATTR_USE_BUFFERED_QUERY] = true;
+        } elseif (defined('PDO::MYSQL_ATTR_USE_BUFFERED_QUERY')) {
             $options[PDO::MYSQL_ATTR_USE_BUFFERED_QUERY] = true;
         }
 
-        // PHP 8.5 movió la constante a Pdo\Mysql::ATTR_FOUND_ROWS
         if (defined('Pdo\Mysql::ATTR_FOUND_ROWS')) {
             $options[\Pdo\Mysql::ATTR_FOUND_ROWS] = true;
         } elseif (defined('PDO::MYSQL_ATTR_FOUND_ROWS')) {
